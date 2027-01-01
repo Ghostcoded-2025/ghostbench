@@ -1,0 +1,9 @@
+{
+  "suite": "1.0.0",
+  "task_id": "01-clonewars-fps",
+  "prompt": "frozen",
+  "reference_repo": "https://github.com/tannerwoodrum/Ghostcoded",
+  "reference_path": "clonewars-game/",
+  "reference_commit": "UNAVAILABLE_SNAPSHOT_PENDING",
+  "notes": "Vendored copy under starter/clonewars-reference/ when maintainer has repo access; secrets scrubbed for public ghostbench."
+}

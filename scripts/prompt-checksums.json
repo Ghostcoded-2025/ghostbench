@@ -1,0 +1,8 @@
+{
+  "1.0.0": {
+    "tasks/01-clonewars-fps/prompt.md": "c36fe025ef1ed3462cf2c10baa0b5cc862d66581fc8e593353092f4f8a65b3b2",
+    "tasks/02-blender-scene/prompt.md": "74ab7d5c4058788d6460d3b331f8ffd8632d1923e6a2f83307bfcf74f455b50d",
+    "tasks/03-mini-client-app/prompt.md": "751525559f4e24e32925725a96cd25de9fe77c2e098de6257eba7762dcb2639b",
+    "tasks/04-bug-hunt/prompt.md": "5f261531244ee4fec9ee2c057af7b710bbaab96484deb9548221334bfdbbe28e"
+  }
+}

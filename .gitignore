@@ -1,0 +1,24 @@
+# Dependencies and build output
+node_modules/
+dist/
+.vite/
+*.local
+
+# Secrets and environment
+.env
+.env.*
+!.env.example
+
+# Run artifacts (keep RUN.md and screenshots per run)
+runs/*/
+!runs/_template/
+runs/**/video/
+
+# OS and editor
+.DS_Store
+Thumbs.db
+*.log
+
+# Blender / export caches
+tasks/**/starter/**/.blend1
+tasks/**/export/.cache/
