@@ -1,6 +1,6 @@
 # Task 01 — Clone Wars FPS + Blender assets
 
-Build a **single-player first-person 3D browser wave shooter** inspired by the read-only reference under `starter/clonewars-reference/` (do not copy multiplayer, backend, or deployment code from it—use it for feel and mechanics only).
+Build a **single-player first-person 3D browser wave shooter** inspired by the read-only reference under `starter/clonewars-reference/` (do not copy multiplayer, backend, or deployment code from it—use it for feel and mechanics only). The reference omits 2D PNG sprites (`ASSETS-NOT-INCLUDED.md`); your game uses **Blender-exported 3D meshes**, not those files.
 
 ## Stack
 

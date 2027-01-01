@@ -4,6 +4,5 @@
   "prompt": "frozen",
   "reference_repo": "https://github.com/tannerwoodrum/Ghostcoded",
   "reference_path": "clonewars-game/",
-  "reference_commit": "UNAVAILABLE_SNAPSHOT_PENDING",
-  "notes": "Vendored copy under starter/clonewars-reference/ when maintainer has repo access; secrets scrubbed for public ghostbench."
+  "reference_commit": "fbb1d9b14712177c558ea25aef6c7ee25d632bf0"
 }

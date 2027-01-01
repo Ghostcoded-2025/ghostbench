@@ -1,20 +1,9 @@
-# Clone Wars reference snapshot (read-only)
+# Clone Wars reference (read-only)
 
-This folder should contain a **scrubbed, read-only** snapshot of `clonewars-game/` from the private [Ghostcoded](https://github.com/tannerwoodrum/Ghostcoded) repository.
+Vendored snapshot from `clonewars-game/` on [Ghostcoded](https://github.com/tannerwoodrum/Ghostcoded) at commit **`fbb1d9b14712177c558ea25aef6c7ee25d632bf0`**. For **benchmark task 01** only—use for mechanics and feel, not as a starter scaffold.
 
-## Status: placeholder
+- **2D canvas multiplayer game** (client + `server/`). Multiplayer server code is **context only**; the benchmark asks for a **new single-player 3D FPS**.
+- **Deployment / env values** in this tree use placeholders (`YOUR_*`). Do not commit real keys or project URLs.
+- **33 PNG sprites** are not included; see [ASSETS-NOT-INCLUDED.md](./ASSETS-NOT-INCLUDED.md). Build **new 3D assets via Blender** per the task prompt.
 
-This environment could **not** clone `tannerwoodrum/Ghostcoded` (repository not found with available credentials). A maintainer with access must:
-
-1. Check out the default branch at a known commit SHA.
-2. Copy `clonewars-game/` into this directory **excluding**:
-   - `.env`, `.env.*`, keys, tokens, Supabase URLs/anon keys
-   - Fly.io / Netlify config with account-specific IDs
-   - `node_modules/`, build output, large binaries not needed for reference
-3. Replace any remaining secrets with placeholders and document replacements here.
-4. Run a secret scan before commit.
-5. Set `reference_commit` in `../meta.json` to that Git SHA.
-
-## Intended use
-
-Benchmark models may read this code for **mechanics and feel only**. They must implement a **new** browser FPS per `prompt.md`, not deploy or extend this snapshot as-is.
+Upstream layout: `shared/` simulation, `client/` Vite canvas UI, `server/` Socket.io rooms. See original [DEPLOY.md](./DEPLOY.md) for how production was wired (scrubbed).

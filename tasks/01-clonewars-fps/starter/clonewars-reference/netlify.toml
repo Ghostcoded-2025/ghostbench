@@ -1,0 +1,6 @@
+[build]
+  command = "npm install && npm run build -w shared && npm run build -w client"
+  publish = "client/dist"
+
+# Set in Netlify UI (Site configuration → Environment variables):
+# VITE_CLONEWARS_APP_URL = YOUR_CLONEWARS_APP_URL

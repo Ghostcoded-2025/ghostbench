@@ -1,0 +1,36 @@
+# fly.toml app configuration file generated for clonewars-game on 2026-05-26T12:39:11-05:00
+#
+# See https://fly.io/docs/reference/configuration/ for information about how to use this file.
+#
+
+app = 'YOUR_FLY_APP_NAME'
+# Ashburn (iad). Texas / Chicago players are closer to dfw, but machines stay in the
+# region they were created in until you scale or clone them. Do not change this
+# without a planned Fly move — see DEPLOY.md.
+primary_region = 'iad'
+
+[build]
+  dockerfile = 'server/Dockerfile'
+
+[env]
+  PORT = '3001'
+
+[http_service]
+  internal_port = 3001
+  force_https = true
+  auto_stop_machines = 'stop'
+  auto_start_machines = true
+  min_machines_running = 1
+
+  [[http_service.checks]]
+    interval = '30s'
+    timeout = '5s'
+    grace_period = '10s'
+    method = 'GET'
+    path = '/health'
+
+[[vm]]
+  memory = '1gb'
+  cpu_kind = 'shared'
+  cpus = 1
+  memory_mb = 1024
