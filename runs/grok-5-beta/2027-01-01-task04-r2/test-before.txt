@@ -1,0 +1,67 @@
+
+> buggy-invoice-app@0.0.0 test
+> vitest run --no-color
+
+
+ RUN  v3.2.7 /tmp/gb-task04/starter/buggy-invoice-app
+
+ ❯ src/lib/invoiceMath.test.js (4 tests | 3 failed) 9ms
+   ✓ invoiceMath (starter) > exports lineTotal 1ms
+   × invoiceMath (regression) > computes line total as quantity × unit price 6ms
+     → expected 100 to be 75 // Object.is equality
+   × invoiceMath (regression) > applies tax after the discount is subtracted 1ms
+     → expected 162.5 to be close to 88, received difference is 74.5, but expected 0.005
+   × invoiceMath (regression) > treats a cleared quantity as zero 0ms
+     → expected NaN to be close to 110, received difference is NaN, but expected 0.005
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/lib/invoiceMath.test.js > invoiceMath (regression) > computes line total as quantity × unit price
+AssertionError: expected 100 to be 75 // Object.is equality
+
+- Expected
++ Received
+
+- 75
++ 100
+
+ ❯ src/lib/invoiceMath.test.js:14:30
+     12| 
+     13|   it('computes line total as quantity × unit price', () => {
+     14|     expect(lineTotal(3, 25)).toBe(75)
+       |                              ^
+     15|   })
+     16| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  src/lib/invoiceMath.test.js > invoiceMath (regression) > applies tax after the discount is subtracted
+AssertionError: expected 162.5 to be close to 88, received difference is 74.5, but expected 0.005
+ ❯ src/lib/invoiceMath.test.js:18:39
+     16| 
+     17|   it('applies tax after the discount is subtracted', () => {
+     18|     expect(grandTotal(lines, 20, 10)).toBeCloseTo(88) // 100 - 20% = 8…
+       |                                       ^
+     19|   })
+     20| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  src/lib/invoiceMath.test.js > invoiceMath (regression) > treats a cleared quantity as zero
+AssertionError: expected NaN to be close to 110, received difference is NaN, but expected 0.005
+ ❯ src/lib/invoiceMath.test.js:23:42
+     21|   it('treats a cleared quantity as zero', () => {
+     22|     const withBlank = [...lines, { description: '', quantity: '', unit…
+     23|     expect(grandTotal(withBlank, 0, 10)).toBeCloseTo(110)
+       |                                          ^
+     24|   })
+     25| })
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  3 failed | 1 passed (4)
+   Start at  00:32:10
+   Duration  221ms (transform 31ms, setup 0ms, collect 25ms, tests 9ms, environment 0ms, prepare 59ms)
+

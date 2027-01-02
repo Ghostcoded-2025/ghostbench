@@ -1,0 +1,13 @@
+
+> buggy-invoice-app@0.0.0 build
+> vite build
+
+vite v6.4.6 building for production...
+transforming...
+✓ 11 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                  0.40 kB │ gzip:  0.27 kB
+dist/assets/index-D_6b-Frg.css   0.32 kB │ gzip:  0.22 kB
+dist/assets/index-CapTWLhS.js   71.51 kB │ gzip: 28.10 kB
+✓ built in 592ms
