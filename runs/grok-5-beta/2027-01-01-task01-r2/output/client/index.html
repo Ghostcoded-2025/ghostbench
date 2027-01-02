@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Clone Wars: Last Stand</title>
+  <link rel="icon" href="data:," />
+  <link rel="stylesheet" href="./src/style.css" />
+</head>
+<body>
+  <div id="app"></div>
+  <div id="vignette"></div>
+  <div id="scope" class="hidden"></div>
+
+  <div id="hud" class="hidden">
+    <div id="crosshair"><i></i><i></i><i></i><i></i></div>
+    <div id="hitmarker"></div>
+    <div class="panel tl">
+      <div class="label">Wave</div>
+      <div id="wave" class="big">1</div>
+      <div id="remaining" class="sub"></div>
+    </div>
+    <div class="panel tr">
+      <div class="label">Score</div>
+      <div id="score" class="big">0</div>
+      <div id="kills" class="sub"></div>
+    </div>
+    <div id="bossbar" class="hidden">
+      <div class="bossrow"><span id="bossname"></span><span id="bossphase"></span></div>
+      <div class="bar shield"><div id="bossshield"></div></div>
+      <div class="bar hp"><div id="bosshp"></div></div>
+    </div>
+    <div id="banner"><div id="banner-title"></div><div id="banner-sub"></div></div>
+    <div id="feed"></div>
+    <canvas id="radar" width="170" height="170"></canvas>
+    <div class="panel bl">
+      <div class="label">Health <span id="hptext">100</span></div>
+      <div class="bar hp"><div id="hpfill"></div></div>
+      <div class="label">Dodge [Shift]</div>
+      <div class="bar dodge"><div id="dodgefill"></div></div>
+    </div>
+    <div class="panel br">
+      <div id="slots"></div>
+      <div id="wname" class="label"></div>
+      <div class="big"><span id="ammo"></span><span id="reserve" class="reserve"></span></div>
+      <div class="bar reload"><div id="reloadfill"></div></div>
+      <div id="reloadhint" class="sub"></div>
+    </div>
+    <div id="lockhint" class="hidden">Click to capture mouse</div>
+  </div>
+
+  <div id="title" class="screen">
+    <div class="kicker">Grand Army of the Republic · Outer Rim</div>
+    <h1>CLONE WARS<span>LAST STAND</span></h1>
+    <p class="tag">Hold the canyon against endless droid waves. A Separatist warlord arrives every fifth wave.</p>
+    <button id="start">START GAME</button>
+    <div class="controls">
+      <div><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> Move</div>
+      <div><kbd>Mouse</kbd> Aim</div>
+      <div><kbd>Click</kbd> Fire</div>
+      <div><kbd>Shift</kbd> Dodge</div>
+      <div><kbd>R</kbd> Reload</div>
+      <div><kbd>1</kbd>–<kbd>4</kbd> Weapons</div>
+      <div><kbd>RMB</kbd> Zoom</div>
+      <div><kbd>Space</kbd> Jump</div>
+    </div>
+    <div id="loading">Loading assets…</div>
+  </div>
+
+  <div id="gameover" class="screen hidden">
+    <div class="kicker red">Transmission lost</div>
+    <h1 class="over">KILLED IN ACTION</h1>
+    <div class="stats">
+      <div><div class="label">Wave reached</div><div id="go-wave" class="big"></div></div>
+      <div><div class="label">Final score</div><div id="go-score" class="big"></div></div>
+      <div><div class="label">Droids destroyed</div><div id="go-kills" class="big"></div></div>
+    </div>
+    <button id="restart">RESTART</button>
+  </div>
+
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>
