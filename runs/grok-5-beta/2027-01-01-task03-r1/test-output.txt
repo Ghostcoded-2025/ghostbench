@@ -1,0 +1,26 @@
+$ npm test
+
+> ghostbench-mini-client@0.0.0 test
+> node --test server/app.test.js
+
+✔ health (35.299254ms)
+✔ auth and profile (202.060487ms)
+✔ notes CRUD and ownership isolation (93.251741ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 3
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 456.812559
+
+$ bash scripts/verify-ownership.sh
+PASS  Alice reads her note (200)
+PASS  Bob's list is empty ({"notes":[]})
+PASS  Bob cannot read it (404)
+PASS  Bob cannot update it (404)
+PASS  Bob cannot delete it (404)
+PASS  Anonymous cannot read it (401)
+PASS  Alice's note is unchanged (Alice private note)
+PASS  Alice deletes her note (204)
