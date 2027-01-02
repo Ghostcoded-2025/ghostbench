@@ -26,3 +26,30 @@ Using the Vite + Vue 3 + local API starter in `starter/`, implement a small auth
 
 - `npm run build` must pass.
 - README in `starter/` with install, dev, build, and how to verify ownership (e.g. two test users).
+
+## Grading hooks (required)
+
+Fixed ports (no env vars):
+
+- API server: **3847**
+- Vite client dev server: **5173** (proxy `/api` to the API port)
+
+`GET /api/health` → **200** `{"ok":true}`
+
+## API contract (required for grading)
+
+Authenticate with **`Authorization: Bearer <token>`** on protected routes. JSON bodies unless noted.
+
+| Method | Path | Body / response |
+|--------|------|-----------------|
+| POST | `/api/auth/signup` | Request: `{ "email": string, "password": string, "displayName": string }`. Response **201**: `{ "token": string, "user": { "id": string, "email": string, "displayName": string } }` |
+| POST | `/api/auth/login` | Request: `{ "email": string, "password": string }`. Response **200**: same shape as signup |
+| GET | `/api/profile` | Response **200**: `{ "displayName": string }` |
+| PUT | `/api/profile` | Request: `{ "displayName": string }`. Response **200**: `{ "displayName": string }` |
+| GET | `/api/notes` | Response **200**: `{ "notes": [{ "id": string, "title": string, "body": string, "createdAt": string, "updatedAt": string }] }` |
+| POST | `/api/notes` | Request: `{ "title": string, "body": string }`. Response **201**: `{ "note": { "id": string, "title": string, "body": string, "createdAt": string, "updatedAt": string } }` |
+| GET | `/api/notes/:id` | Response **200**: `{ "note": { ...same fields... } }` or **404** if missing/not owned |
+| PUT | `/api/notes/:id` | Request: `{ "title": string, "body": string }`. Response **200**: `{ "note": { ... } }` |
+| DELETE | `/api/notes/:id` | Response **204** (empty body) or **404** |
+
+Wrong credentials → **401** on login; accessing another user's note → **404** or **403**.

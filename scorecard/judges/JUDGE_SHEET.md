@@ -1,6 +1,4 @@
-# Judge sheet (per run)
-
-Copy this file into `runs/<run-id>/` or fill inline.
+# Judge sheet (per run, suite 1.1.0)
 
 ## Run metadata
 
@@ -8,28 +6,32 @@ Copy this file into `runs/<run-id>/` or fill inline.
 |-------|-------|
 | Model | |
 | Task ID | |
+| Run index (1–3) | |
 | Date | |
-| Wall time (min) | |
-| Est. cost (USD) | |
-| Run path | |
+| Environment class | |
+| Reasoning setting | |
+| Wall time (min, cap 60) | |
+| Tokens / cost | |
+| Output path | |
+| Judge report | |
 
-## Scoring (0–10 per task)
+## Automated (0–7)
+
+Run ghostbench-judge and paste **`automated_score`** from the report:
+
+| Score | Notes |
+|-------|-------|
+| | |
+
+## Human
 
 | Dimension | Max | Score | Notes |
 |-----------|-----|-------|-------|
-| Runs first try | 3 | | Start at 3; minus 1 per failed objective in acceptance.md |
-| Requirements | 3 | | Does what the frozen prompt asked |
-| Polish | 2 | | Tanner: 0 / 1 / 2 subjective |
-| Speed / cost | 2 | | 2 = fast & cheap; 1 = acceptable; 0 = slow or expensive |
+| Polish | 2 | | Ship-quality UX/code |
+| Efficiency | 1 | | vs thresholds in judge `docs/SCORING.md` |
 
-**Total:**
+**Total (this run):** automated + polish + efficiency
 
-## Objective checklist
+## Median
 
-Paste task acceptance IDs and pass/fail:
-
-- [ ] 
-
-## Polish notes (0–2)
-
-_What felt shippable vs. rough?_
+After three runs, record the **median** total for leaderboard / `scores.csv` summary rows.

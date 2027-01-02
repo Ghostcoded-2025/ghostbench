@@ -1,1 +1,1 @@
-suite_version,model,task_id,date,runs_first_try,requirements,polish,speed_cost,total,run_path,notes
+suite_version,model,task_id,run_index,date,automated,polish,efficiency,total,judge_report,run_path,notes

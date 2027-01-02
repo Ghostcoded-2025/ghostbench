@@ -7,21 +7,21 @@ SCORES="$ROOT/scorecard/scores.csv"
 suite="${1:?suite_version}"
 model="${2:?model}"
 task_id="${3:?task_id}"
-date="${4:?date}"
-runs_first_try="${5:?runs_first_try (0-3)}"
-requirements="${6:?requirements (0-3)}"
-polish="${7:?polish (0-2)}"
-speed_cost="${8:?speed_cost (0-2)}"
-run_path="${9:?run_path}"
-notes="${10:-}"
+run_index="${4:?run_index (1-3)}"
+date="${5:?date}"
+automated="${6:?automated (0-7 from judge)}"
+polish="${7:?polish (0-2 human)}"
+efficiency="${8:?efficiency (0-1)}"
+judge_report="${9:?judge_report path or URL}"
+run_path="${10:?run_path}"
+notes="${11:-}"
 
-total=$((runs_first_try + requirements + polish + speed_cost))
+total=$((automated + polish + efficiency))
 
-# Escape notes for CSV (wrap in quotes if needed)
 if [[ "$notes" == *","* ]] || [[ "$notes" == *\"* ]]; then
   notes="${notes//\"/\"\"}"
   notes="\"$notes\""
 fi
 
-echo "$suite,$model,$task_id,$date,$runs_first_try,$requirements,$polish,$speed_cost,$total,$run_path,$notes" >> "$SCORES"
+echo "$suite,$model,$task_id,$run_index,$date,$automated,$polish,$efficiency,$total,$judge_report,$run_path,$notes" >> "$SCORES"
 echo "Appended total=$total to $SCORES"

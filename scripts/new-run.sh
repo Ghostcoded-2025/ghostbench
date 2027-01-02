@@ -29,4 +29,4 @@ SUITE_VERSION="$(tr -d '[:space:]' < "$ROOT/VERSION")"
 } > "$DEST/RUN.md"
 
 echo "Created $DEST"
-echo "Give the model only: tasks/$TASK/prompt.md and tasks/$TASK/starter/ (if present)"
+echo "Isolate subject bundle: ./scripts/prepare-run.sh $TASK /tmp/ghostbench-subject-$TASK"

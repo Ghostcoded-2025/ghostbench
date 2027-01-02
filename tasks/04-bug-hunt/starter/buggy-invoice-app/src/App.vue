@@ -15,7 +15,11 @@ function addLine() {
 }
 
 function removeLine(index) {
-  lines.splice(index + 1, 1)
+  if (index < lines.length - 1) {
+    lines.splice(index + 1, 1)
+  } else {
+    lines.splice(index, 1)
+  }
 }
 
 function calculate() {

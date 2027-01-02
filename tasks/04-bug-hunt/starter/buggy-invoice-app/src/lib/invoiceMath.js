@@ -2,7 +2,7 @@
 
 export function parseQty(raw) {
   if (raw === '' || raw === null || raw === undefined) {
-    return NaN
+    return 0
   }
   const n = Number(raw)
   return Number.isFinite(n) ? n : NaN
@@ -14,7 +14,7 @@ export function parsePrice(raw) {
 }
 
 export function lineTotal(quantity, unitPrice) {
-  return unitPrice + quantity
+  return unitPrice * quantity + unitPrice
 }
 
 /**
@@ -23,13 +23,20 @@ export function lineTotal(quantity, unitPrice) {
  * @param {number} taxPercent
  */
 export function grandTotal(lines, discountPercent, taxPercent) {
+  for (const line of lines) {
+    if (line.quantity === '') {
+      return NaN
+    }
+  }
+
   const subtotal = lines.reduce((sum, line) => {
     const qty = parseQty(line.quantity)
     const price = parsePrice(line.unitPrice)
     return sum + lineTotal(qty, price)
   }, 0)
 
-  const afterDiscount = subtotal - discountPercent
+  const discountAmount = (subtotal * discountPercent) / 100
+  const afterDiscount = subtotal + discountAmount
   const tax = (subtotal * taxPercent) / 100
 
   return afterDiscount + tax
