@@ -10,7 +10,7 @@ This public repo is both **infrastructure** and **content**: you can read the ta
 |------|----|------------------|
 | Clone Wars FPS + Blender | `01-clonewars-fps` | 3D browser shooter + procedural `.glb` pipeline |
 | Blender diorama | `02-blender-scene` | Headless Blender 4.x build, export, render |
-| Mini Supabase client | `03-mini-client-app` | Vue 3 + auth + RLS-backed CRUD |
+| Mini local client | `03-mini-client-app` | Vue 3 + SQLite API + owner-scoped CRUD |
 | Bug hunt | `04-bug-hunt` | Find/fix planted bugs + focused tests |
 
 **Deferred:** task 05 (deploy CLI benchmark) — tracked as a future suite addition.
@@ -60,7 +60,7 @@ The Clone Wars FPS task includes a read-only reference snapshot under `tasks/01-
 ## Contributing
 
 - **Prompt changes** require a `VERSION` bump and updated `scripts/prompt-checksums.json`.
-- Do not commit secrets, `.env*`, or CI that leaks keys. v1 intentionally has **no GitHub Actions** and **no Supabase preview branches** in this repo.
+- Do not commit secrets or CI that leaks keys. v1 intentionally has **no GitHub Actions** in this repo. Task 03 uses **local SQLite only** (no cloud DB).
 
 ## License
 

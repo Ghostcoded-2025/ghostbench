@@ -1,0 +1,2 @@
+-- Implement profiles, users/auth storage, and build_notes per tasks/03-mini-client-app/prompt.md
+-- This starter migration is intentionally empty; the model fills schema + seeds as needed.

@@ -2,10 +2,10 @@
 
 | ID | Check |
 |----|-------|
-| C1 | `npm install` && `npm run dev` works |
+| C1 | From `starter/`: `npm install` && `npm run dev` starts client + API with **no `.env`** and no external setup |
 | C2 | `npm run build` succeeds |
-| C3 | Email/password or magic-link auth flows implemented |
-| C4 | `profiles` + `build_notes` schema with migration SQL |
-| C5 | CRUD for build_notes in UI |
-| C6 | RLS policies: owner-only access verified (describe in README how to test) |
-| C7 | `.env.example` present; no secrets in repo |
+| C3 | Email/password sign-up and sign-in; passwords stored hashed server-side |
+| C4 | `profiles` + `build_notes` schema in `db/migrations/` SQL |
+| C5 | CRUD for `build_notes` in the UI |
+| C6 | API returns only the authenticated user's notes; cross-user access blocked (describe test in README) |
+| C7 | No committed secrets; app does not call Supabase or other third-party backends for this task |

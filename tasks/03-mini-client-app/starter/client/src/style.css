@@ -15,8 +15,3 @@ body {
   margin: 0 auto;
   padding: 2rem;
 }
-
-input,
-button {
-  font: inherit;
-}
