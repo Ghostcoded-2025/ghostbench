@@ -1,0 +1,9 @@
+Manual-style UI check driven in headless Chrome (same inputs on both builds)
+
+4 widgets × $25, no tax or discount | before: - [Widget] | after: - [Widget]
+Bug 1: line total should be $100.00 | before: Grand total: $125.00 [Widget] | after: Grand total: $100.00 [Widget]
+Bug 3: 20% discount should give $80.00 | before: Grand total: $150.00 [Widget] | after: Grand total: $80.00 [Widget]
+Bug 4: 10% tax on the discounted $80 should give $88.00 | before: Grand total: $162.50 [Widget] | after: Grand total: $88.00 [Widget]
+Now click Remove on the middle row (Gadget) | before: Grand total: $162.50 [Widget,Gadget,Gizmo] | after: Grand total: $88.00 [Widget,Gadget,Gizmo]
+Bug 2: only Gadget should be removed | before: Grand total: $201.50 [Widget,Gadget] | after: Grand total: $132.00 [Widget,Gizmo]
+Bug 5: a cleared quantity should count as 0 | before: Grand total: $NaN [Widget,Gadget,Blank qty] | after: Grand total: $132.00 [Widget,Gizmo,Blank qty]
