@@ -1,0 +1,7 @@
+{
+  "suite": "1.0.0",
+  "task_id": "03-mini-client-app",
+  "prompt": "frozen",
+  "database": "sqlite-local",
+  "requires_external_services": false
+}
