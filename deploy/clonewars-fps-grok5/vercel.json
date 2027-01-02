@@ -1,5 +1,5 @@
 {
   "buildCommand": "npm run build",
-  "outputDirectory": "../../runs/grok-5-beta/2027-01-01-task01-r1/output/client/dist",
+  "outputDirectory": "dist",
   "installCommand": "npm install"
 }
