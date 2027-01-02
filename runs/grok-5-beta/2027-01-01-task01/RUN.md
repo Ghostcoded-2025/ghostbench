@@ -41,11 +41,32 @@
 
 ## Objective results
 
-See `acceptance-results.md`.
+Self-assessed. Evidence is in `acceptance-results.md`.
+
+| ID | Pass? | Notes |
+|----|-------|-------|
+| A1 | PASS | |
+| A2 | PASS | |
+| A3 | PASS | |
+| A4 | PASS | |
+| A5 | PASS | |
+| A6 | PASS | |
+| A7 | PASS | |
+| A8 | PASS | |
+| A9 | PASS | |
 
 ## Screenshots
 
-- `./screenshots/`
+- `./screenshots/01-title.png`
+- `./screenshots/02-wave1-gameplay.png`
+- `./screenshots/03-wave4-enemy-variety.png`
+- `./screenshots/04-wave5-boss-shielded.png`
+- `./screenshots/05-wave5-boss-enraged.png`
+- `./screenshots/06-wave5-other-boss.png`
+- `./screenshots/07-game-over.png`
+- `./video/gameplay.mp4` (34 s, no audio)
+
+Capture notes: headless Chrome only managed about 6 fps in software rendering, so the video was rendered frame by frame at a fixed 24 fps timestep and encoded with ffmpeg. A script aimed, moved and fired. Wave 5 was reached with the `B` debug key and god mode (`G`) was on. For staging, the script placed some enemies, preset score and kills, applied extra damage to advance boss phases, and lowered health to trigger game over. The second boss was spawned directly for its screenshot.
 
 ## Judge
 
