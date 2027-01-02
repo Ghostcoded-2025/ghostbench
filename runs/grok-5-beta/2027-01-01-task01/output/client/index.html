@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" href="data:," />
+  <title>Clone Wars: Last Stand</title>
+  <link rel="stylesheet" href="/src/style.css" />
+</head>
+<body>
+  <div id="app"></div>
+
+  <div id="hud" class="hidden">
+    <div id="vignette"></div>
+    <div id="scope" class="hidden"></div>
+    <div id="crosshair"><i></i><i></i><i></i><i></i></div>
+    <div id="hitmarker"></div>
+    <div id="hurt-dir"></div>
+
+    <div id="top-left" class="panel">
+      <div class="label">Wave</div>
+      <div id="wave">1</div>
+      <div id="remaining">0 hostiles</div>
+    </div>
+    <div id="top-right">
+      <div class="panel"><div class="label">Score</div><div id="score">0</div></div>
+      <canvas id="radar" width="160" height="160"></canvas>
+    </div>
+
+    <div id="boss" class="hidden">
+      <div id="boss-head"><span id="boss-name"></span><span id="boss-phase"></span></div>
+      <div class="bar shield"><div id="boss-shield"></div></div>
+      <div class="bar hp"><div id="boss-hp"></div></div>
+    </div>
+
+    <div id="banner"><div id="banner-title"></div><div id="banner-sub"></div></div>
+    <div id="feed"></div>
+
+    <div id="bottom-left" class="panel">
+      <div class="row"><span class="label">Health</span><span id="hp-text">100</span></div>
+      <div class="bar hp big"><div id="hp"></div></div>
+      <div class="row"><span class="label">Dodge [Shift]</span></div>
+      <div class="bar dodge"><div id="dodge"></div></div>
+    </div>
+
+    <div id="bottom-right" class="panel">
+      <div id="weapon-name" class="label"></div>
+      <div id="ammo"><span id="clip">0</span><span id="reserve">/ 0</span></div>
+      <div id="reload-text"></div>
+      <div id="slots"></div>
+    </div>
+  </div>
+
+  <div id="menu" class="screen">
+    <div class="menu-inner">
+      <div class="kicker">Grand Army of the Republic</div>
+      <h1>CLONE WARS<span>LAST STAND</span></h1>
+      <p>Hold the outpost against endless droid waves. Every fifth wave brings a Separatist warlord.</p>
+      <button id="start" disabled>Loading…</button>
+      <div class="controls">
+        <div><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> Move</div>
+        <div><kbd>Mouse</kbd> Aim</div>
+        <div><kbd>Click</kbd> Fire</div>
+        <div><kbd>Shift</kbd> Dodge</div>
+        <div><kbd>R</kbd> Reload</div>
+        <div><kbd>Space</kbd> Jump</div>
+        <div><kbd>1</kbd>–<kbd>4</kbd> / <kbd>Wheel</kbd> Weapons</div>
+        <div><kbd>Right click</kbd> Scope</div>
+      </div>
+    </div>
+  </div>
+
+  <div id="pause" class="screen hidden center">
+    <h2>Paused</h2>
+    <button id="resume">Resume</button>
+  </div>
+
+  <div id="gameover" class="screen hidden center">
+    <div class="kicker">Transmission lost</div>
+    <h2>GAME OVER</h2>
+    <div class="stats">
+      <div><span class="label">Wave reached</span><b id="final-wave">1</b></div>
+      <div><span class="label">Score</span><b id="final-score">0</b></div>
+      <div><span class="label">Kills</span><b id="final-kills">0</b></div>
+    </div>
+    <button id="restart">Restart</button>
+  </div>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
