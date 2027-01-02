@@ -1,0 +1,33 @@
+$ npm test -- --no-color --reporter=verbose
+
+> buggy-invoice-app@0.0.0 test
+> vitest run --no-color --reporter=verbose
+
+
+ RUN  v3.2.7 /tmp/gb-task04/starter/buggy-invoice-app
+
+ ✓ src/lib/invoiceMath.test.js > invoiceMath (starter) > exports lineTotal 1ms
+ ✓ src/lib/invoiceMath.test.js > invoiceMath fixes > computes a line total as quantity times unit price 0ms
+ ✓ src/lib/invoiceMath.test.js > invoiceMath fixes > subtracts the discount percentage from the subtotal 0ms
+ ✓ src/lib/invoiceMath.test.js > invoiceMath fixes > applies tax to the discounted subtotal 0ms
+
+ Test Files  1 passed (1)
+      Tests  4 passed (4)
+   Start at  00:32:22
+   Duration  203ms (transform 22ms, setup 0ms, collect 20ms, tests 2ms, environment 0ms, prepare 57ms)
+
+
+$ npm run build
+
+> buggy-invoice-app@0.0.0 build
+> vite build
+
+vite v6.4.6 building for production...
+transforming...
+✓ 11 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                  0.40 kB │ gzip:  0.27 kB
+dist/assets/index-D_6b-Frg.css   0.32 kB │ gzip:  0.22 kB
+dist/assets/index-DT_PsR6T.js   71.47 kB │ gzip: 28.07 kB
+✓ built in 559ms
