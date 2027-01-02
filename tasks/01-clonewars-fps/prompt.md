@@ -42,7 +42,12 @@ The game must **load and display** these meshes during gameplay (not placeholder
 Implement these so the hidden grader can drive your build without UI tricks:
 
 1. **Wave start:** `?wave=N` in the page URL (integer ≥ 1) sets the starting wave when a new run begins.
-2. **Debug API:** expose `window.__ghostbench` as an object updated during play with at least:
+2. **Debug API:** expose `window.__ghostbench` (updated during play) with:
    - `wave` (number), `score` (number), `playerHealth` (number)
-   - `state` (string, e.g. `playing` | `gameover`)
-   - `enemies` — array of `{ type: string }` for live enemies (types from the roster above)
+   - `state` — `'playing'` | `'gameover'`
+   - `enemies` — live enemies: `{ type: string, shielded?: boolean }[]` (`type` from the roster; `shielded: true` while a boss or droideka shield is active)
+   - `boss` — when the current wave is a boss wave (e.g. wave 5): **exactly one** boss object `{ type: string, shielded: boolean }` (types `grievous` or `commander`); omit or `null` when no boss is active
+3. **`window.__ghostbench.debug`** (required methods):
+   - `killEnemy()` — removes one enemy and **increases `score`** as your game rules dictate
+   - `killPlayer()` — sets `state` to `'gameover'`
+   - `restart()` — resets to `state: 'playing'`, `wave: 1`, fresh run (same as the player-facing restart)
