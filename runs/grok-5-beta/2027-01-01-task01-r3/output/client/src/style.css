@@ -1,0 +1,89 @@
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; overflow: hidden; background: #1a1210; color: #eef4ff;
+  font-family: "Segoe UI", "DejaVu Sans", Roboto, Arial, sans-serif; user-select: none; }
+#app canvas { display: block; }
+.hidden { display: none !important; }
+.label { font-size: 12px; letter-spacing: 3px; color: #9fc4ff; font-weight: 700; }
+
+#hud { position: fixed; inset: 0; pointer-events: none; text-shadow: 0 1px 3px #000; }
+#hurt { position: absolute; inset: 0; opacity: 0;
+  background: radial-gradient(ellipse at center, transparent 45%, rgba(255, 20, 10, .75)); }
+#scope { position: absolute; inset: 0;
+  background: radial-gradient(circle at center, transparent 0 34vmin, #000 34.5vmin); }
+#scope::before, #scope::after { content: ""; position: absolute; background: rgba(0,0,0,.7); }
+#scope::before { left: 0; right: 0; top: 50%; height: 1px; }
+#scope::after { top: 0; bottom: 0; left: 50%; width: 1px; }
+
+#crosshair { position: absolute; left: 50%; top: 50%; }
+#crosshair i { position: absolute; background: #fff; box-shadow: 0 0 2px #000; }
+#crosshair i:nth-child(1) { width: 2px; height: 8px; left: -1px; top: -14px; }
+#crosshair i:nth-child(2) { width: 2px; height: 8px; left: -1px; top: 6px; }
+#crosshair i:nth-child(3) { width: 8px; height: 2px; left: -14px; top: -1px; }
+#crosshair i:nth-child(4) { width: 8px; height: 2px; left: 6px; top: -1px; }
+#hitmarker { position: absolute; width: 22px; height: 22px; left: -11px; top: -11px; opacity: 0;
+  background: linear-gradient(45deg, transparent 46%, #ffdd55 46% 54%, transparent 54%),
+              linear-gradient(-45deg, transparent 46%, #ffdd55 46% 54%, transparent 54%); }
+
+#wavebox, #scorebox, #vitals, #arsenal { position: absolute; background: rgba(8, 14, 28, .55);
+  padding: 10px 16px; border-left: 3px solid #4aa3ff; }
+#wavebox { left: 20px; top: 18px; min-width: 150px; }
+#wave { font-size: 44px; font-weight: 800; line-height: 1.05; }
+#remaining, #kills { font-size: 13px; color: #cfd9ea; }
+#scorebox { right: 20px; top: 18px; text-align: right; min-width: 160px; border-left: 0; border-right: 3px solid #ffb347; }
+#score { font-size: 36px; font-weight: 800; color: #ffd27a; }
+#radar { position: absolute; right: 20px; top: 135px; border-radius: 50%; background: rgba(8, 14, 28, .55);
+  border: 2px solid rgba(120, 180, 255, .5); }
+
+#bossbar { position: absolute; top: 20px; left: 50%; transform: translateX(-50%); width: min(560px, 50vw); }
+.bossrow { display: flex; justify-content: space-between; font-weight: 800; letter-spacing: 2px; margin-bottom: 6px; }
+#bossphase { color: #7fd0ff; }
+#bossphase.enraged { color: #ff5040; animation: pulse .5s infinite alternate; }
+@keyframes pulse { to { opacity: .5; } }
+.bar { height: 14px; background: rgba(0,0,0,.55); border: 1px solid rgba(255,255,255,.25); margin: 4px 0 8px; }
+.bar.thin { height: 7px; }
+.bar > div { height: 100%; width: 100%; }
+#bossshield { background: linear-gradient(90deg, #2a7bff, #7fe0ff); }
+#bosshp { background: linear-gradient(90deg, #b3121c, #ff5a3c); }
+#hp { background: linear-gradient(90deg, #1fae5b, #7dff9e); }
+#hp.low { background: linear-gradient(90deg, #b3121c, #ff5a3c); }
+#dodge { background: #4aa3ff; }
+
+#banner { position: absolute; top: 17%; width: 100%; text-align: center; opacity: 0; transition: opacity .4s; }
+#banner.show { opacity: 1; }
+#banner-title { font-size: 46px; font-weight: 900; letter-spacing: 8px; font-style: italic; }
+#banner-sub { font-size: 18px; letter-spacing: 4px; color: #ffe2a8; font-weight: 700; text-shadow: 0 0 6px #000, 0 1px 2px #000; }
+#banner.danger #banner-title { color: #ff5a48; }
+#feed { position: absolute; left: 20px; top: 140px; font-size: 14px; color: #ffd27a; line-height: 1.6; }
+#status { position: absolute; top: calc(50% + 34px); width: 100%; text-align: center; font-size: 13px;
+  letter-spacing: 3px; color: #ffd27a; }
+
+#vitals { left: 20px; bottom: 20px; width: 280px; }
+#hptext { float: right; color: #fff; font-size: 16px; letter-spacing: 0; }
+#arsenal { right: 20px; bottom: 20px; text-align: right; border-left: 0; border-right: 3px solid #4aa3ff; }
+#weapon { font-weight: 800; letter-spacing: 3px; color: #9fc4ff; }
+#clip { font-size: 44px; font-weight: 800; }
+#clip.low { color: #ff5a48; }
+#reserve { font-size: 20px; color: #b8c4d8; margin-left: 8px; }
+#slots { display: flex; gap: 6px; margin-top: 6px; }
+#slots span { font-size: 11px; padding: 3px 7px; border: 1px solid rgba(255,255,255,.25); color: #aab; }
+#slots span.on { background: #2a6fd6; color: #fff; border-color: #8cc4ff; }
+
+.screen { position: fixed; inset: 0; display: flex; align-items: center; padding: 0 7vw;
+  background: linear-gradient(90deg, rgba(6, 10, 22, .92) 0%, rgba(6, 10, 22, .6) 40%, transparent 70%); }
+#gameover { justify-content: center; background: radial-gradient(circle, rgba(60, 0, 0, .6), rgba(10, 0, 0, .92)); }
+.panel { max-width: 560px; }
+.panel.center { text-align: center; max-width: 760px; }
+.kicker { letter-spacing: 5px; text-transform: uppercase; color: #ffb347; font-size: 14px; font-weight: 700; }
+h1 { font-size: 76px; line-height: .95; margin: 14px 0 20px; font-weight: 900; font-style: italic; letter-spacing: 2px; }
+h1 span { display: block; color: #4aa3ff; font-size: 60px; }
+h1.over { color: #ff4a3a; letter-spacing: 8px; }
+p { font-size: 18px; line-height: 1.5; color: #cfd9ea; }
+button { margin: 14px 0 28px; padding: 14px 54px; font: inherit; font-size: 22px; font-weight: 900; letter-spacing: 6px;
+  color: #fff; background: #2468d8; border: 2px solid #8cc4ff; cursor: pointer; transform: skewX(-10deg); }
+button:hover { background: #3a84f0; }
+.controls { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 24px; color: #cfd9ea; font-size: 15px; }
+kbd { display: inline-block; min-width: 64px; margin-right: 10px; padding: 3px 8px; text-align: center; font: inherit;
+  font-size: 13px; font-weight: 700; border: 1px solid #5d7aa8; background: rgba(40, 70, 130, .4); color: #fff; }
+.stats { display: flex; gap: 48px; justify-content: center; margin: 30px 0 20px; }
+.stats div div:last-child { font-size: 52px; font-weight: 900; }
+#final-score { color: #ffd27a; }
