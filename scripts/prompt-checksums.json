@@ -4,5 +4,11 @@
     "tasks/02-blender-scene/prompt.md": "74ab7d5c4058788d6460d3b331f8ffd8632d1923e6a2f83307bfcf74f455b50d",
     "tasks/03-mini-client-app/prompt.md": "15e7b29bc355a8dfa973ab9eff3dc9da85d2f2e3147d138c18ad9157532726d9",
     "tasks/04-bug-hunt/prompt.md": "5f261531244ee4fec9ee2c057af7b710bbaab96484deb9548221334bfdbbe28e"
+  },
+  "1.1.0": {
+    "tasks/01-clonewars-fps/prompt.md": "266a7ab37cfeead17aac73215d7acffb9ebaec3cb71d2630a4a0584213450ed4",
+    "tasks/02-blender-scene/prompt.md": "74ab7d5c4058788d6460d3b331f8ffd8632d1923e6a2f83307bfcf74f455b50d",
+    "tasks/03-mini-client-app/prompt.md": "945fd051d8ca9bc3d4a769b34dd872dcb473e740670e596dca5f7a533fc1013c",
+    "tasks/04-bug-hunt/prompt.md": "5f261531244ee4fec9ee2c057af7b710bbaab96484deb9548221334bfdbbe28e"
   }
 }

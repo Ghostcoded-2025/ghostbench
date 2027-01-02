@@ -36,3 +36,13 @@ The game must **load and display** these meshes during gameplay (not placeholder
 
 - Working dev server and production build.
 - README in your app root with install/run/build instructions.
+
+## Grading hooks (required)
+
+Implement these so the hidden grader can drive your build without UI tricks:
+
+1. **Wave start:** `?wave=N` in the page URL (integer ≥ 1) sets the starting wave when a new run begins.
+2. **Debug API:** expose `window.__ghostbench` as an object updated during play with at least:
+   - `wave` (number), `score` (number), `playerHealth` (number)
+   - `state` (string, e.g. `playing` | `gameover`)
+   - `enemies` — array of `{ type: string }` for live enemies (types from the roster above)

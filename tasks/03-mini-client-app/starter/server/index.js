@@ -42,7 +42,7 @@ app.get('/api/health', (_req, res) => {
   res.json({ ok: true, database: 'sqlite', path: 'data/app.db' })
 })
 
-const port = 3000
+const port = 3847
 app.listen(port, () => {
   console.log(`API http://localhost:${port}`)
 })

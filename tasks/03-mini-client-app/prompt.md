@@ -26,3 +26,12 @@ Using the Vite + Vue 3 + local API starter in `starter/`, implement a small auth
 
 - `npm run build` must pass.
 - README in `starter/` with install, dev, build, and how to verify ownership (e.g. two test users).
+
+## Grading hooks (required)
+
+Fixed ports (no env vars):
+
+- API server: **3847**
+- Vite client dev server: **5173** (proxy `/api` to the API port)
+
+`GET /api/health` must return HTTP 200 with JSON `{ "ok": true }`.
