@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Clone Wars: Last Stand</title>
+  <link rel="icon" href="data:," />
+  <link rel="stylesheet" href="/src/style.css" />
+</head>
+<body>
+  <canvas id="game"></canvas>
+
+  <div id="hud" class="hidden">
+    <div id="vignette"></div>
+    <div id="scope" class="hidden"></div>
+    <div id="crosshair"><i></i><i></i><i></i><i></i></div>
+    <div id="hitmarker"></div>
+
+    <div id="topleft">
+      <div class="label">Wave</div>
+      <div id="wave">1</div>
+      <div id="remaining"></div>
+    </div>
+    <div id="topright">
+      <div class="label">Score</div>
+      <div id="score">0</div>
+      <canvas id="minimap" width="170" height="170"></canvas>
+    </div>
+
+    <div id="bossbar" class="hidden">
+      <div id="bossname"></div>
+      <div class="bar shield"><div id="bossshield"></div></div>
+      <div class="bar hp"><div id="bosshp"></div></div>
+      <div id="bossphase"></div>
+    </div>
+
+    <div id="banner"><div id="banner-title"></div><div id="banner-sub"></div></div>
+    <div id="feed"></div>
+
+    <div id="bottomleft">
+      <div class="label">Health <span id="hptext">100</span></div>
+      <div class="bar health"><div id="hpfill"></div></div>
+      <div class="label">Dodge <kbd>Shift</kbd></div>
+      <div class="bar dodge"><div id="dodgefill"></div></div>
+    </div>
+    <div id="bottomright">
+      <div id="slots"></div>
+      <div id="weaponname"></div>
+      <div id="ammo"><span id="clip">0</span><span id="reserve">/ 0</span></div>
+      <div id="reloadmsg"></div>
+    </div>
+    <div id="hint" class="hidden">Click to capture mouse · Arrow keys also turn</div>
+  </div>
+
+  <div id="title" class="screen">
+    <div class="panel">
+      <div class="kicker">Outer Rim · Geonosis Front</div>
+      <h1>CLONE WARS<span>LAST STAND</span></h1>
+      <p>Hold the canyon against escalating droid waves. A boss arrives every fifth wave.</p>
+      <button id="play" disabled>Loading…</button>
+      <div class="controls">
+        <div><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> Move</div>
+        <div><kbd>Mouse</kbd> Look · <kbd>Click</kbd> Fire</div>
+        <div><kbd>Shift</kbd> Dodge · <kbd>R</kbd> Reload</div>
+        <div><kbd>1</kbd>–<kbd>4</kbd> / <kbd>Wheel</kbd> Weapons</div>
+        <div><kbd>Right click</kbd> Aim · <kbd>Space</kbd> Jump</div>
+        <div><kbd>Esc</kbd>/<kbd>P</kbd> Pause · <kbd>M</kbd> Mute</div>
+      </div>
+    </div>
+  </div>
+
+  <div id="pause" class="screen hidden">
+    <div class="panel center">
+      <h2>Paused</h2>
+      <button id="resume">Resume</button>
+    </div>
+  </div>
+
+  <div id="gameover" class="screen hidden">
+    <div class="panel center">
+      <div class="kicker red">Trooper down</div>
+      <h2>Game Over</h2>
+      <div class="stats">
+        <div><div class="label">Wave reached</div><div id="go-wave">1</div></div>
+        <div><div class="label">Final score</div><div id="go-score">0</div></div>
+        <div><div class="label">Droids destroyed</div><div id="go-kills">0</div></div>
+      </div>
+      <button id="restart">Restart</button>
+    </div>
+  </div>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

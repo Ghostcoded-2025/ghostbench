@@ -1,0 +1,7 @@
+{
+  "name": "clonewars-fps-grok5-host",
+  "private": true,
+  "scripts": {
+    "build": "node postbuild-og.mjs"
+  }
+}
