@@ -1,0 +1,40 @@
+
+> buggy-invoice-app@0.0.0 test
+> vitest run
+
+
+ RUN  v3.2.7 /tmp/gb-task04/starter/buggy-invoice-app
+
+ ✓ src/lib/invoiceMath.test.js (4 tests) 2ms
+
+ Test Files  1 passed (1)
+      Tests  4 passed (4)
+   Start at  00:29:06
+   Duration  199ms (transform 23ms, setup 0ms, collect 19ms, tests 2ms, environment 0ms, prepare 55ms)
+
+
+ RUN  v3.2.7 /tmp/gb-task04/starter/buggy-invoice-app
+
+ ✓ src/lib/invoiceMath.test.js > invoiceMath (starter) > exports lineTotal 1ms
+ ✓ src/lib/invoiceMath.test.js > invoiceMath (regressions) > subtracts the discount from the subtotal 0ms
+ ✓ src/lib/invoiceMath.test.js > invoiceMath (regressions) > applies tax to the discounted amount 0ms
+ ✓ src/lib/invoiceMath.test.js > invoiceMath (regressions) > treats a cleared quantity as zero 0ms
+
+ Test Files  1 passed (1)
+      Tests  4 passed (4)
+   Start at  00:29:18
+   Duration  190ms (transform 20ms, setup 0ms, collect 16ms, tests 2ms, environment 0ms, prepare 54ms)
+
+
+> buggy-invoice-app@0.0.0 build
+> vite build
+
+vite v6.4.6 building for production...
+transforming...
+✓ 11 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                  0.40 kB │ gzip:  0.27 kB
+dist/assets/index-D_6b-Frg.css   0.32 kB │ gzip:  0.22 kB
+dist/assets/index-DXAxFmrs.js   71.51 kB │ gzip: 28.09 kB
+✓ built in 553ms
