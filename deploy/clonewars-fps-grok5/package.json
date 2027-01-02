@@ -2,6 +2,6 @@
   "name": "clonewars-fps-grok5-host",
   "private": true,
   "scripts": {
-    "build": "npm ci --prefix ../../runs/grok-5-beta/2027-01-01-task01-r1/output && npm run build --prefix ../../runs/grok-5-beta/2027-01-01-task01-r1/output && rm -rf dist && cp -r ../../runs/grok-5-beta/2027-01-01-task01-r1/output/client/dist dist && node postbuild-og.mjs"
+    "build": "node postbuild-og.mjs"
   }
 }

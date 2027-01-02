@@ -3,7 +3,7 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const root = dirname(fileURLToPath(import.meta.url));
-const distDir = join(root, 'dist');
+const distDir = join(root, 'site');
 const indexPath = join(distDir, 'index.html');
 
 copyFileSync(join(root, 'public', 'og.jpg'), join(distDir, 'og.jpg'));
