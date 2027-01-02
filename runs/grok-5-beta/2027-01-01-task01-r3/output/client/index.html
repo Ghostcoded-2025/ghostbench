@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Clone Wars: Last Stand</title>
+  <link rel="icon" href="data:," />
+  <link rel="stylesheet" href="/src/style.css" />
+</head>
+<body>
+  <div id="app"></div>
+
+  <div id="hud" class="hidden">
+    <div id="hurt"></div>
+    <div id="scope" class="hidden"></div>
+    <div id="crosshair"><i></i><i></i><i></i><i></i><b id="hitmarker"></b></div>
+    <div id="wavebox">
+      <div class="label">WAVE</div>
+      <div id="wave">1</div>
+      <div id="remaining"></div>
+    </div>
+    <div id="scorebox">
+      <div class="label">SCORE</div>
+      <div id="score">0</div>
+      <div id="kills"></div>
+    </div>
+    <div id="bossbar" class="hidden">
+      <div class="bossrow"><span id="bossname"></span><span id="bossphase"></span></div>
+      <div class="bar"><div id="bossshield"></div></div>
+      <div class="bar"><div id="bosshp"></div></div>
+    </div>
+    <canvas id="radar" width="160" height="160"></canvas>
+    <div id="banner"><div id="banner-title"></div><div id="banner-sub"></div></div>
+    <div id="feed"></div>
+    <div id="status">RELOADING</div>
+    <div id="vitals">
+      <div class="label">HEALTH <span id="hptext">100</span></div>
+      <div class="bar"><div id="hp"></div></div>
+      <div class="label">DODGE [SHIFT]</div>
+      <div class="bar thin"><div id="dodge"></div></div>
+    </div>
+    <div id="arsenal">
+      <div id="weapon">BLASTER</div>
+      <div id="ammo"><span id="clip">30</span><span id="reserve">/ ∞</span></div>
+      <div id="slots"></div>
+    </div>
+  </div>
+
+  <div id="title" class="screen">
+    <div class="panel">
+      <div class="kicker">Galactic Republic // Outpost 501</div>
+      <h1>CLONE WARS<span>LAST STAND</span></h1>
+      <p>Hold the outpost against escalating droid waves. A Separatist boss arrives every fifth wave.</p>
+      <button id="start">DEPLOY</button>
+      <div class="controls">
+        <div><kbd>WASD</kbd> Move</div>
+        <div><kbd>Mouse</kbd> Aim</div>
+        <div><kbd>Click</kbd> Fire</div>
+        <div><kbd>Shift</kbd> Dodge</div>
+        <div><kbd>R</kbd> Reload</div>
+        <div><kbd>1-4</kbd> Weapons</div>
+        <div><kbd>RMB</kbd> Zoom</div>
+        <div><kbd>Space</kbd> Jump</div>
+      </div>
+    </div>
+  </div>
+
+  <div id="gameover" class="screen hidden">
+    <div class="panel center">
+      <div class="kicker">Outpost 501 has fallen</div>
+      <h1 class="over">GAME OVER</h1>
+      <div class="stats">
+        <div><div class="label">WAVE REACHED</div><div id="final-wave">1</div></div>
+        <div><div class="label">FINAL SCORE</div><div id="final-score">0</div></div>
+        <div><div class="label">KILLS</div><div id="final-kills">0</div></div>
+      </div>
+      <button id="restart">RESTART</button>
+    </div>
+  </div>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
